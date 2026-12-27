@@ -43,7 +43,7 @@ with mujoco.viewer.launch_passive(model, data) as viewer:
         if t - last_print > 1.0:
             hand_pos = data.xpos[hand]
             ball_pos = data.xpos[ball]
-            print(f"hand: {hand_pos}, ball: {ball_pos}")
+            print(f"hand: {hand_pos}, ball: {ball_pos}", f"dist: {np.linalg.norm(hand_pos - ball_pos)}")
             last_print = t
 
         t += 0.01

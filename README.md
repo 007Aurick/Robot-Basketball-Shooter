@@ -24,6 +24,7 @@ A growing collection of things I've taught a simulated Unitree G1 humanoid to do
 | 🎯 **IK check (slider solution)** | `IK.py` | Verifies joint angles found by hand with the viewer's sliders by measuring hand-to-ball distance |
 | 🦾 **Reach a ball with the motors** | `IK_Move.py` | Sends the IK answer to the arm's position servos (`ctrl` + `mj_step`) so the arm reaches the ball with physics |
 | 🧠 **Automatic IK with mink** | `IK_mink.py` | [mink](https://github.com/kevinzakka/mink) solves the arm angles from the ball's position (hand task + pelvis pin + posture task), then the motors move the arm there |
+| 🎓 **First RL training (CartPole)** | `cartpole.py` | PPO (Stable-Baselines3) learns to balance a pole from a +1-per-step reward; reward went 20 → ~400 in about 50k steps |
 
 ## 🏀 The Basketball Shot
 Given a fixed distance and hoop height, the system computes the required release angle and velocity using projectile motion, then drives the G1 through a scripted joint-space throw (hold pose → shoot pose) in [MuJoCo](https://mujoco.org/), releasing the ball at the correct point to sink the shot.
@@ -41,7 +42,7 @@ Given a fixed distance and hoop height, the system computes the required release
 ## 🗺️ Roadmap
 
 **Reinforcement learning (in progress)**
-- [ ] PPO on CartPole (sanity check for the RL pipeline)
+- [x] PPO on CartPole (sanity check for the RL pipeline)
 - [ ] G1 standing policy: custom Gymnasium environment (observation, action, reward, termination)
 - [ ] G1 walking: GPU training with an existing framework (mjlab / MuJoCo Playground), then reward tuning
 - [ ] Motion tracking: G1 imitates a reference clip (squat first)
@@ -81,6 +82,8 @@ python IK_mink.py      # automatic IK: reach the ball
 python ShotAnalysis.py # basketball shot
 ```
 On WSL, the viewer window can open behind your editor. Check the taskbar.
+
+📘 **RL reference:** [`docs/RL_GUIDE.md`](docs/RL_GUIDE.md) covers every Gymnasium / Stable-Baselines3 / MuJoCo command used for training, how to read the training output, how to write a custom environment, and reward design.
 
 ## Tags
 `#robotics` `#mujoco` `#humanoid` `#unitreeg1` `#simulation` `#kinematics` `#inversekinematics` `#reinforcementlearning` `#basketball` `#physicssimulation` `#python`

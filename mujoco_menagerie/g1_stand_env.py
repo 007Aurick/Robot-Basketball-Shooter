@@ -21,7 +21,7 @@ class G1StandEnv(gym.Env):
         self.observation_space = gym.spaces.Box(low=-np.inf, high=np.inf, shape=(obs_size,), dtype=np.float32) #Tells SB3 what the policy sees: 58 numbers, any value. SB3 uses this to size the network's input.
 
     def _get_obs(self):
-        return np.concatenate([self.data.qpos[2:7], self.data.qpos[7:], self.data.qvel, [self._target_h()]]).astype(np.float32)#the 29 joint angles, 29 joint speeds, gues them into one list of 58 numbers
+        return np.concatenate([self.data.qpos[2:7], self.data.qpos[7:], self.data.qvel, [self._target_h()]]).astype(np.float32)#the 29 joint angles, 29 joint speeds, guess them into one list of 58 numbers
     
     def _target_h(self):
         t = self.steps * self.frame_skip * self.model.opt.timestep#the time in seconds since the start of the episode

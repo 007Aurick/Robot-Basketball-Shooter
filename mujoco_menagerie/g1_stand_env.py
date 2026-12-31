@@ -25,7 +25,7 @@ class G1StandEnv(gym.Env):
     
     def _target_h(self):
         t = self.steps * self.frame_skip * self.model.opt.timestep#the time in seconds since the start of the episode
-        return 0.68 + 0.10 * np.cos(2 * np.pi * 0.25 * t) # 0.78 (standing) down to 0.58, every 4 s
+        return 0.78 + 0.0 * np.cos(2 * np.pi * 0.25 * t) # 0.78 (standing) down to 0.58, every 4 s
     
     def reset(self, seed=None, options=None):#runs at the start of each episode.
         super().reset(seed=seed)#sets up the random number generator so episodes can be repeated with a seed
